@@ -1,0 +1,8 @@
+.storage/
+home-assistant.log*
+home-assistant_v2.db*
+*.db-shm
+*.db-wal
+secrets.yaml
+tts/
+www/

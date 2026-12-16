@@ -1,0 +1,11 @@
+{
+  "domain": "digi_mio_conto",
+  "name": "Digi Mio Conto",
+  "version": "0.1.0",
+  "documentation": "https://mioconto.digimobil.it/login",
+  "issue_tracker": "https://github.com/donatochiuchiolo/MioContoDigi/issues",
+  "codeowners": ["@donatochiuchiolo"],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "requirements": []
+}

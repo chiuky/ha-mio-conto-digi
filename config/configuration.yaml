@@ -1,0 +1,21 @@
+default_config:
+
+homeassistant:
+  name: Digi Mio Conto Test
+  unit_system: metric
+  time_zone: Europe/Rome
+  country: IT
+
+logger:
+  default: warning
+  logs:
+    custom_components.digi_mio_conto: info
+
+lovelace:
+  dashboards:
+    digi-mio-conto:
+      mode: yaml
+      title: Digi Mio Conto
+      icon: mdi:sim
+      show_in_sidebar: true
+      filename: digi_mio_conto_dashboard.yaml

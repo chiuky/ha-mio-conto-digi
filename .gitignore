@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+config/.storage/
+config/home-assistant.log*
+config/home-assistant_v2.db*
+config/*.db-shm
+config/*.db-wal
+config/secrets.yaml
+config/tts/
+config/www/

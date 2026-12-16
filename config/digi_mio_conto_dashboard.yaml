@@ -1,0 +1,121 @@
+title: Digi Mio Conto
+views:
+  - title: Riepilogo
+    path: digi-mio-conto
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Digi Mio Conto
+            heading_style: title
+            icon: mdi:sim
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_credito
+            name: Credito disponibile
+            icon: mdi:cash-multiple
+            color: green
+            vertical: true
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_opzione_attiva
+            name: Piano attivo
+            icon: mdi:package-variant-closed
+            color: purple
+            vertical: true
+            grid_options:
+              columns: 6
+          - type: markdown
+            content: >-
+              {% set total = states('sensor.cucina_digi_mio_conto_giga_totali_piano') | float(0) %}
+              {% set used = states('sensor.cucina_digi_mio_conto_giga_consumati') | float(0) %}
+              {% set remaining = states('sensor.cucina_digi_mio_conto_giga_residui') | float(0) %}
+              {% if total > 0 %}
+              **Utilizzo dati** · **{{ ((used / total) * 100) | round(0) }}%** consumati  
+              {{ used | round(2) }} GB usati · {{ remaining | round(2) }} GB disponibili su {{ total | round(2) }} GB
+              {% else %}
+              **Utilizzo dati**  
+              Dati del piano non disponibili
+              {% endif %}
+            grid_options:
+              columns: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dati mobili
+            icon: mdi:chart-donut
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_giga_residui
+            name: Giga residui
+            icon: mdi:database-arrow-down
+            color: blue
+            vertical: true
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_giga_consumati
+            name: Giga consumati
+            icon: mdi:database-minus
+            color: amber
+            vertical: true
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_giga_totali_piano
+            name: Giga totali piano
+            icon: mdi:database-check
+            color: teal
+            vertical: true
+            grid_options:
+              columns: 4
+          - type: heading
+            heading: Minuti inclusi
+            icon: mdi:phone
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_minuti_verso_tutti
+            name: Verso tutti
+            color: indigo
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_minuti_verso_digi
+            name: Verso DIGI
+            color: indigo
+            grid_options:
+              columns: 4
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_minuti_verso_italia
+            name: Verso Italia
+            color: indigo
+            grid_options:
+              columns: 4
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dettagli offerta
+            icon: mdi:information-outline
+          - type: markdown
+            content: >-
+              **Validità**  
+              {{ state_attr('sensor.cucina_digi_mio_conto_opzione_attiva', 'activation_date') or '—' }} →
+              {{ state_attr('sensor.cucina_digi_mio_conto_opzione_attiva', 'expiration_date') or '—' }}
+            entity_id: sensor.cucina_digi_mio_conto_opzione_attiva
+          - type: markdown
+            content: >-
+              **Ultima ricarica**  
+              {{ state_attr('sensor.cucina_digi_mio_conto_credito', 'last_recharge_date') or '—' }}
+            entity_id: sensor.cucina_digi_mio_conto_credito
+          - type: tile
+            entity: sensor.cucina_digi_mio_conto_numero_di_telefono
+            name: Numero di telefono
+            icon: mdi:sim
+            color: cyan
+          - type: markdown
+            content: >-
+              **Aggiornamento automatico:** ogni 15 minuti  
+              Ultimo aggiornamento: {{ relative_time(states.sensor.cucina_digi_mio_conto_credito.last_changed) if has_value('sensor.cucina_digi_mio_conto_credito') else '—' }}
+            entity_id: sensor.cucina_digi_mio_conto_credito
